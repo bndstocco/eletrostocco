@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eletrostocco - Instalações elétricas com garantia em Passo Fundo e região. Atendimento 24h para residências e empresas. Orçamento gratuito.">
+  <title>Eletrostocco | Instalações Elétricas com Garantia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0D53BC;
+      --blue-bright:#2E7BFF;
+      --blue-glow:#5AA0FF;
+      --blue-dark:#093A82;
+      --ink:#0E1116;
+      --ink-2:#151A21;
+      --ink-3:#1C232D;
+      --ink-soft:#232C38;
+      --white:#F5F7FA;
+      --muted:#A7B3C3;
+      --line:rgba(255,255,255,0.08);
+      --line-blue:rgba(13,83,188,0.35);
+      --radius:18px;
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+      --t:0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Manrope',sans-serif;
+      background:var(--ink);
+      color:var(--white);
+      line-height:1.6;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    img,video{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+    /* ambient */
+    .bg-grid{
+      position:fixed;inset:0;pointer-events:none;z-index:0;
+      background-image:
+        linear-gradient(rgba(13,83,188,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13,83,188,0.035) 1px, transparent 1px);
+      background-size:56px 56px;
+      mask-image:radial-gradient(ellipse 70% 60% at 50% 20%, black 30%, transparent 100%);
+    }
+    .bg-glow{
+      position:fixed;width:700px;height:700px;border-radius:50%;
+      filter:blur(120px);opacity:0.18;pointer-events:none;z-index:0;
+      background:var(--blue);top:-200px;right:-100px;
+      animation:drift 14s ease-in-out infinite alternate;
+    }
+    .bg-glow.b{width:500px;height:500px;top:55%;left:-150px;right:auto;opacity:0.12;animation-delay:-5s;animation-duration:18s}
+    @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,80px) scale(1.08)}}
+
+    .container{width:min(1200px,calc(100% - 48px));margin:0 auto;position:relative;z-index:1}
+
+    /* header */
+    .header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:18px 0;transition:background .3s ease,box-shadow .3s ease,padding .3s ease}
+    .header.scrolled{background:rgba(14,17,22,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 1px 0 rgba(255,255,255,.06);padding:14px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:12px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:.02em;flex-shrink:0}
+    .brand-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--blue-bright),var(--blue));border-radius:12px;display:grid;place-items:center;box-shadow:0 8px 24px rgba(13,83,188,.45);position:relative;overflow:hidden}
+    .brand-icon svg{width:22px;height:22px;fill:#fff;position:relative;z-index:1}
+    .brand-icon::after{content:'';position:absolute;inset:-50%;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:shine 4s ease-in-out infinite}
+    @keyframes shine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+    .brand span em{color:var(--blue-bright);font-style:normal}
+    .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-links a{font-size:.92rem;font-weight:600;color:var(--muted);transition:color .25s ease;position:relative}
+    .nav-links a:hover{color:var(--white)}
+    .nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:var(--blue-bright);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+    .nav-links a:hover::after{transform:scaleX(1)}
+    .nav-cta{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;background:var(--blue);color:#fff;font-weight:700;font-size:.9rem;border-radius:10px;transition:all .25s ease;box-shadow:0 8px 24px rgba(13,83,188,.35);white-space:nowrap}
+    .nav-cta:hover{background:var(--blue-bright);transform:translateY(-2px);box-shadow:0 12px 32px rgba(13,83,188,.5)}
+    .menu-toggle{display:none;width:46px;height:46px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:5px;margin-left:auto}
+    .menu-toggle span{display:block;width:20px;height:2px;background:var(--white);border-radius:2px;transition:.25s ease}
+
+    /* buttons */
+    .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:12px;font-weight:700;font-size:.98rem;transition:all .28s ease;position:relative;overflow:hidden;border:1px solid transparent;white-space:nowrap}
+    .btn-primary{background:linear-gradient(135deg,var(--blue-bright),var(--blue));color:#fff;box-shadow:0 12px 36px rgba(13,83,188,.4)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(13,83,188,.55)}
+    .btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);transition:left .6s ease}
+    .btn-primary:hover::before{left:140%}
+    .btn-outline{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.16);color:var(--white)}
+    .btn-outline:hover{border-color:var(--blue-bright);background:rgba(13,83,188,.12);transform:translateY(-2px)}
+    .btn svg{width:20px;height:20px;flex-shrink:0}
+
+    /* hero */
+    .hero{padding:150px 0 72px;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+    .hero-bg{position:absolute;inset:0;z-index:0;background:
+      radial-gradient(ellipse 900px 500px at 75% 35%, rgba(13,83,188,.28), transparent 70%),
+      radial-gradient(ellipse 500px 400px at 20% 70%, rgba(13,83,188,.12), transparent 70%),
+      linear-gradient(180deg,#0a1018 0%, var(--ink) 100%)}
+    .hero-orb{position:absolute;border-radius:50%;border:1px solid rgba(13,83,188,.25);pointer-events:none}
+    .hero-orb.one{width:520px;height:520px;right:5%;top:12%;animation:spin 28s linear infinite}
+    .hero-orb.one::before,.hero-orb.one::after{content:'';position:absolute;width:10px;height:10px;background:var(--blue-bright);border-radius:50%;box-shadow:0 0 18px 6px rgba(46,123,255,.7)}
+    .hero-orb.one::before{top:-5px;left:50%}
+    .hero-orb.one::after{bottom:20%;right:-2px;width:6px;height:6px}
+    .hero-orb.two{width:300px;height:300px;right:12%;top:28%;border-color:rgba(13,83,188,.15);animation:spin 20s linear infinite reverse}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;position:relative;z-index:2}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(13,83,188,.12);border:1px solid rgba(13,83,188,.35);border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8CB8FF;margin-bottom:28px;width:fit-content}
+    .eyebrow .dot{width:8px;height:8px;background:#4ADE80;border-radius:50%;box-shadow:0 0 0 4px rgba(74,222,128,.15);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(74,222,128,.15)}50%{box-shadow:0 0 0 8px rgba(74,222,128,.08)}}
+    .hero h1{font-family:'Sora',sans-serif;font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin-bottom:26px;max-width:760px}
+    .hero h1 .line{display:block}
+    .hero h1 .accent{color:transparent;background:linear-gradient(135deg,#6AA8FF 0%,var(--blue-bright) 40%,#9BC5FF 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 30px rgba(13,83,188,.25))}
+    .hero-lead{font-size:1.12rem;color:var(--muted);max-width:600px;margin-bottom:36px;line-height:1.8}
+    .hero-lead strong{color:#dbe6f5;font-weight:600}
+    .hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:38px}
+    .hero-trust{display:flex;flex-wrap:wrap;gap:10px 22px;color:#c8d5e6;font-size:.88rem;font-weight:600}
+    .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+    .hero-trust .check{width:20px;height:20px;background:rgba(13,83,188,.2);border:1px solid rgba(13,83,188,.4);border-radius:6px;display:inline-grid;place-items:center;color:#7EB2FF;font-size:.7rem;flex-shrink:0}
+
+    /* hero panel */
+    .hero-panel{background:linear-gradient(180deg,rgba(28,35,45,.9),rgba(21,26,33,.95));border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(10px);position:relative;overflow:hidden}
+    .hero-panel::before{content:'';position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--blue-bright),transparent)}
+    .panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+    .panel-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .panel-title{font-family:'Sora',sans-serif;font-size:1.35rem;font-weight:700}
+    .status-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);color:#86EFAC;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
+    .status-pill .dot{width:7px;height:7px;background:#4ADE80;border-radius:50%;animation:pulse 2s infinite}
+    .panel-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+    .stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-align:center;transition:transform .25s ease,border-color .25s ease}
+    .stat:hover{transform:translateY(-4px);border-color:rgba(13,83,188,.4)}
+    .stat-value{font-family:'Sora',sans-serif;font-size:1.7rem;font-weight:800;color:#7EB2FF;line-height:1;margin-bottom:8px;display:block}
+    .stat-label{font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.4}
+    .panel-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .panel-list li{display:flex;align-items:flex-start;gap:12px;font-size:.9rem;color:#d5deea;padding:12px 14px;background:rgba(13,83,188,.06);border-radius:12px;border:1px solid rgba(13,83,188,.1)}
+    .panel-list .ico{width:28px;height:28px;background:rgba(13,83,188,.2);border-radius:8px;display:grid;place-items:center;color:#7EB2FF;font-size:.85rem;flex-shrink:0}
+    .panel-cta{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+    .panel-cta .phone{font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+    .panel-cta .phone small{display:block;font-family:'Manrope',sans-serif;font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-bottom:4px;text-transform:uppercase}
+    .mini-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:rgba(13,83,188,.15);border:1px solid rgba(13,83,188,.4);color:#9CC5FF;border-radius:10px;font-weight:700;font-size:.85rem;transition:all .25s ease}
+    .mini-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .bolt-decor{position:absolute;right:-30px;bottom:-30px;width:200px;height:200px;opacity:.05;transform:rotate(-10deg);pointer-events:none}
+    .bolt-decor svg{width:100%;height:100%;fill:#fff}
+
+    /* marquee */
+    .marquee{position:relative;z-index:2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(21,26,33,.7);padding:18px 0;overflow:hidden}
+    .marquee-track{display:flex;align-items:center;gap:28px;width:max-content;animation:marquee 32s linear infinite}
+    .marquee:hover .marquee-track{animation-play-state:paused}
+    .marquee-item{display:inline-flex;align-items:center;gap:14px;font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b9c7d9;white-space:nowrap}
+    .marquee-item .spark{color:var(--blue-bright);font-size:1rem;line-height:1}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* sections */
+    section{position:relative;z-index:1}
+    .section-pad{padding:96px 0}
+    .section-head{margin-bottom:48px;max-width:720px}
+    .section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+    .tag{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7EB2FF;margin-bottom:16px}
+    .tag::before{content:'';width:28px;height:2px;background:var(--blue-bright);border-radius:2px}
+    .section-head.center .tag::after{content:'';width:28px;height:2px;background:var(--blue-bright);border-radius:2px}
+    .section-title{font-family:'Sora',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin-bottom:16px}
+    .section-title .accent{color:#6AA8FF}
+    .section-lead{color:var(--muted);font-size:1.05rem;line-height:1.8}
+
+    /* problems */
+    .problems{background:linear-gradient(180deg,var(--ink) 0%, #10151c 100%)}
+    .problems-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .problem-card{background:linear-gradient(180deg,rgba(28,35,45,.8),rgba(21,26,33,.9));border:1px solid var(--line);border-radius:20px;padding:28px;transition:all var(--t);position:relative;overflow:hidden}
+    .problem-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blue-bright),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+    .problem-card:hover{transform:translateY(-6px);border-color:rgba(13,83,188,.35);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+    .problem-card:hover::before{transform:scaleX(1)}
+    .p-icon{width:52px;height:52px;background:rgba(13,83,188,.14);border:1px solid rgba(13,83,188,.25);border-radius:14px;display:grid;place-items:center;margin-bottom:18px;color:#7EB2FF}
+    .p-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .problem-card h3{font-size:1.1rem;font-weight:700;margin-bottom:10px;line-height:1.3}
+    .problem-card p{color:var(--muted);font-size:.92rem;line-height:1.7}
+    .alert-banner{margin-top:34px;background:linear-gradient(135deg,rgba(180,60,40,.12),rgba(180,60,40,.04));border:1px solid rgba(255,120,100,.2);border-radius:20px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+    .alert-left{display:flex;align-items:flex-start;gap:18px}
+    .alert-badge{width:52px;height:52px;min-width:52px;background:rgba(255,120,100,.12);border:1px solid rgba(255,120,100,.25);border-radius:14px;display:grid;place-items:center;color:#FF9A8A}
+    .alert-badge svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8}
+    .alert-banner h3{font-size:1.05rem;font-weight:800;margin-bottom:10px;color:#FFD5CF}
+    .alert-items{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none}
+    .alert-items li{font-size:.88rem;color:#e8cfc9;display:inline-flex;align-items:center;gap:8px}
+    .alert-items li::before{content:'';width:6px;height:6px;background:#FF8A7A;border-radius:50%;flex-shrink:0}
+    .btn-alert{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;background:#D9533A;color:#fff;font-weight:800;font-size:.9rem;border-radius:10px;transition:all .25s ease;white-space:nowrap;box-shadow:0 10px 28px rgba(217,83,58,.3)}
+    .btn-alert:hover{transform:translateY(-2px);background:#E8654C;box-shadow:0 14px 34px rgba(217,83,58,.4)}
+    /* services */
+    .services{background:var(--ink)}
+    .services-layout{display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;align-items:start}
+    .services-intro .section-head{margin-bottom:28px}
+    .services-points{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:28px}
+    .services-points li{display:flex;align-items:flex-start;gap:14px;color:#d5deea;font-size:.95rem}
+    .services-points .tick{width:24px;height:24px;min-width:24px;background:rgba(13,83,188,.18);border:1px solid rgba(13,83,188,.35);border-radius:7px;display:grid;place-items:center;color:#7EB2FF;font-size:.72rem;margin-top:2px}
+    .service-cards{display:flex;flex-direction:column;gap:16px}
+    .service-card{display:flex;align-items:flex-start;gap:22px;padding:26px 28px;background:linear-gradient(180deg,rgba(28,35,45,.75),rgba(21,26,33,.85));border:1px solid var(--line);border-radius:18px;transition:all var(--t);position:relative;overflow:hidden}
+    .service-card:hover{transform:translateX(8px);border-color:rgba(13,83,188,.4);background:linear-gradient(180deg,rgba(28,40,58,.9),rgba(21,30,45,.95))}
+    .service-num{font-family:'Sora',sans-serif;font-size:.82rem;font-weight:800;color:#6AA8FF;min-width:36px;padding-top:4px;letter-spacing:.04em}
+    .service-icon{width:50px;height:50px;min-width:50px;background:rgba(13,83,188,.12);border:1px solid rgba(13,83,188,.25);border-radius:14px;display:grid;place-items:center;color:#7EB2FF;transition:all .25s ease}
+    .service-card:hover .service-icon{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 10px 24px rgba(13,83,188,.35)}
+    .service-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .service-card h3{font-size:1.08rem;font-weight:700;margin-bottom:6px}
+    .service-card p{color:var(--muted);font-size:.88rem;line-height:1.7}
+    .service-arrow{margin-left:auto;color:#55708f;font-size:1.2rem;align-self:center;transition:transform .25s ease,color .25s ease}
+    .service-card:hover .service-arrow{transform:translateX(6px);color:var(--blue-bright)}
+
+    /* portfolio */
+    .portfolio{background:linear-gradient(180deg,#10151c 0%, var(--ink) 100%)}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+    .work-card{background:rgba(21,26,33,.85);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:all var(--t);display:flex;flex-direction:column}
+    .work-card:hover{transform:translateY(-6px);border-color:rgba(13,83,188,.35);box-shadow:0 24px 50px rgba(0,0,0,.3)}
+    .work-media{position:relative;overflow:hidden;background:#0a0f16;aspect-ratio:4/5}
+    .work-media img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;transition:transform .6s ease,filter .5s ease;filter:saturate(.9) brightness(.92)}
+    .work-media video{width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:#0a0f16;filter:saturate(.9) brightness(.92);transition:transform .6s ease,filter .5s ease}
+    .work-card:hover .work-media img,.work-card:hover .work-media video{transform:scale(1.02);filter:saturate(1) brightness(.98)}
+    .work-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,22,.02) 0%,rgba(14,17,22,.06) 40%,rgba(14,17,22,.62) 100%);pointer-events:none}
+    .work-top{position:absolute;top:18px;left:18px;right:18px;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
+    .work-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(14,17,22,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F1F5F9}
+    .work-badge .dot{width:7px;height:7px;background:var(--blue-bright);border-radius:50%;box-shadow:0 0 0 4px rgba(46,123,255,.2)}
+    .work-type{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(13,83,188,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(124,178,255,.35);border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+    .work-type svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+    .media-open{position:absolute;right:18px;bottom:18px;z-index:3;width:52px;height:52px;border-radius:16px;background:rgba(14,17,22,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;transition:all .25s ease}
+    .media-open:hover{transform:scale(1.06);background:var(--blue);border-color:var(--blue)}
+    .media-open svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .media-open.play svg{fill:currentColor;stroke:none;margin-left:2px}
+    .work-caption{padding:24px 26px 28px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .work-caption .meta{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7EB2FF;margin-bottom:4px}
+    .work-caption h3{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:2px}
+    .work-caption p{color:var(--muted);font-size:.92rem;line-height:1.75}
+    .work-note{margin-top:auto;padding-top:14px;font-size:.78rem;color:#8ea2b8;display:flex;align-items:center;gap:8px}
+    .work-note::before{content:'';width:6px;height:6px;border-radius:50%;background:#5AA0FF;flex-shrink:0}
+    .portfolio-cta{margin-top:32px;background:linear-gradient(135deg,rgba(13,83,188,.18),rgba(13,83,188,.05));border:1px solid rgba(13,83,188,.28);border-radius:20px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .portfolio-cta h3{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+    .portfolio-cta p{color:var(--muted);font-size:.92rem}
+
+    /* lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(10,14,20,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:400;display:none;align-items:center;justify-content:center;padding:24px}
+    .lightbox.open{display:flex}
+    .lightbox-inner{position:relative;width:min(1100px,100%);max-height:calc(100vh - 48px);display:flex;align-items:center;justify-content:center}
+    .lightbox-media{max-width:100%;max-height:calc(100vh - 96px);width:auto;height:auto;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.5);background:#0a0f16}
+    .lightbox-media video,.lightbox-media img{max-width:100%;max-height:calc(100vh - 96px);width:auto;height:auto;display:block;border-radius:16px}
+    .lightbox-close{position:absolute;top:-8px;right:-8px;width:46px;height:46px;border-radius:14px;background:#1C232D;border:1px solid rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:1.4rem;line-height:1;transition:all .2s ease;z-index:2}
+    .lightbox-close:hover{background:var(--blue);border-color:var(--blue)}
+    .lightbox-caption{position:absolute;left:0;right:0;bottom:-38px;text-align:center;color:#cfd8e5;font-size:.88rem;font-weight:600;padding:0 16px}
+
+    /* why */
+    .why{background:var(--ink)}
+    .why-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+    .why-cards{display:flex;flex-direction:column;gap:18px}
+    .why-card{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+    .why-card:last-child{border-bottom:none;padding-bottom:0}
+    .why-num{font-family:'Sora',sans-serif;font-size:.85rem;font-weight:800;color:var(--blue-bright);min-width:34px;padding-top:3px}
+    .why-card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+    .why-card p{color:var(--muted);font-size:.9rem;line-height:1.75}
+    .why-visual{position:relative}
+    .why-panel{background:linear-gradient(180deg,#18202b,#121821);border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:40px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .why-panel::after{content:'';position:absolute;top:-120px;right:-120px;width:280px;height:280px;background:radial-gradient(circle,rgba(13,83,188,.35),transparent 68%);pointer-events:none}
+    .quote-mark{font-family:'Sora',sans-serif;font-size:5rem;line-height:.8;color:var(--blue-bright);opacity:.35;margin-bottom:18px;display:block}
+    .why-panel blockquote{font-size:1.45rem;line-height:1.55;font-weight:700;letter-spacing:-.01em;margin-bottom:28px;position:relative;z-index:1}
+    .why-panel blockquote em{color:#8CB8FF;font-style:normal}
+    .why-profile{display:flex;align-items:center;gap:16px;padding-top:24px;border-top:1px solid var(--line);margin-bottom:28px}
+    .avatar{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--blue-bright),var(--blue-dark));display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:800;font-size:1rem;box-shadow:0 10px 24px rgba(13,83,188,.35)}
+    .why-profile .name{font-weight:700;font-size:1rem}
+    .why-profile .loc{color:var(--muted);font-size:.84rem}
+    .why-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .why-badge{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+    .why-badge .val{font-family:'Sora',sans-serif;font-size:1.35rem;font-weight:800;color:#7EB2FF;display:block;margin-bottom:4px}
+    .why-badge .lab{font-size:.74rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.4}
+
+    /* testimonials */
+    .testimonials{background:linear-gradient(180deg,#10151c 0%, var(--ink) 100%)}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .review{background:linear-gradient(180deg,rgba(28,35,45,.8),rgba(21,26,33,.9));border:1px solid var(--line);border-radius:22px;padding:30px;transition:all var(--t)}
+    .review:hover{transform:translateY(-6px);border-color:rgba(13,83,188,.3)}
+    .stars{display:flex;gap:4px;margin-bottom:18px;color:#FBBF24}
+    .stars svg{width:18px;height:18px;fill:currentColor}
+    .review p{color:#d8e1ec;font-size:.96rem;line-height:1.8;margin-bottom:22px}
+    .reviewer{display:flex;align-items:center;gap:14px}
+    .reviewer .av{width:44px;height:44px;border-radius:12px;background:rgba(13,83,188,.18);border:1px solid rgba(13,83,188,.3);display:grid;place-items:center;font-weight:800;color:#8CB8FF;font-size:.85rem}
+    .reviewer .nm{font-weight:700;font-size:.92rem}
+    .reviewer .pl{color:var(--muted);font-size:.78rem}
+
+    /* cta */
+    .cta-section{padding:60px 0 100px}
+    .cta-box{background:
+      radial-gradient(ellipse 600px 300px at 20% 0%, rgba(46,123,255,.25), transparent 60%),
+      linear-gradient(135deg,#0f4ea8 0%, #0D53BC 45%, #083d8a 100%);
+      border-radius:32px;padding:64px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(13,83,188,.35)}
+    .cta-box::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+    .cta-box::after{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border:1px solid rgba(255,255,255,.15);border-radius:50%;pointer-events:none;box-shadow:0 0 0 40px rgba(255,255,255,.03),0 0 0 90px rgba(255,255,255,.02)}
+    .cta-copy{position:relative;z-index:1;max-width:680px}
+    .cta-copy .tag{color:#B9D7FF}
+    .cta-copy .tag::before{background:#B9D7FF}
+    .cta-copy h2{font-family:'Sora',sans-serif;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin-bottom:16px}
+    .cta-copy p{font-size:1.05rem;color:#D7E7FF;line-height:1.8;max-width:560px}
+    .cta-actions{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:300px}
+    .btn-white{display:inline-flex;align-items:center;gap:12px;padding:18px 32px;background:#F5F7FA;color:#0D53BC;font-weight:800;font-size:1rem;border-radius:12px;transition:all .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.2);white-space:nowrap}
+    .btn-white:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.28);background:#fff}
+    .btn-white svg{width:20px;height:20px}
+    .cta-phone{display:inline-flex;align-items:center;gap:10px;color:#E6F0FF;font-weight:700;font-size:1rem;padding-left:4px}
+    .cta-phone:hover{color:#fff}
+    .cta-note{font-size:.84rem;color:#B9D7FF;margin-top:4px}
+
+    /* footer */
+    .footer{padding:44px 0 36px;border-top:1px solid var(--line);position:relative;z-index:1}
+    .footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;padding-bottom:28px;margin-bottom:24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+    .footer-brand p{color:var(--muted);font-size:.9rem;margin-top:14px;max-width:320px;line-height:1.7}
+    .footer-contact{display:flex;flex-direction:column;gap:10px}
+    .footer-contact a,.footer-contact span{color:#cfd8e5;font-size:.92rem;display:inline-flex;align-items:center;gap:10px}
+    .footer-contact a:hover{color:#8CB8FF}
+    .footer-contact .label{color:var(--muted);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.84rem}
+    .footer-bottom a{color:#9fb3cc}
+    .footer-bottom a:hover{color:#fff}
+    .footer-bottom .vynox{color:#FF8A1A;font-weight:700}
+    .footer-bottom .vynox:hover{color:#FFB067}
+
+    /* floating whatsapp */
+    .wa-float{position:fixed;right:22px;bottom:22px;z-index:120;width:60px;height:60px;background:#25D366;border-radius:18px;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.35);transition:all .25s ease}
+    .wa-float:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 18px 40px rgba(37,211,102,.45)}
+    .wa-float svg{width:30px;height:30px;fill:#fff}
+    .wa-float .wa-ping{position:absolute;inset:-4px;border-radius:22px;border:2px solid rgba(37,211,102,.5);animation:ping 2.2s ease-out infinite}
+    @keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+    /* process */
+    .process{background:var(--ink);border-top:1px solid var(--line)}
+    .process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:step}
+    .step-card{background:linear-gradient(180deg,rgba(28,35,45,.78),rgba(21,26,33,.9));border:1px solid var(--line);border-radius:22px;padding:30px;position:relative;overflow:hidden;transition:all var(--t)}
+    .step-card:hover{transform:translateY(-6px);border-color:rgba(13,83,188,.35);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+    .step-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .step-num{font-family:'Sora',sans-serif;font-size:.82rem;font-weight:800;color:#8CB8FF;letter-spacing:.12em}
+    .step-icon{width:52px;height:52px;border-radius:16px;background:rgba(13,83,188,.14);border:1px solid rgba(13,83,188,.28);display:grid;place-items:center;color:#7EB2FF}
+    .step-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .step-card h3{font-size:1.18rem;font-weight:700;margin-bottom:10px}
+    .step-card p{color:var(--muted);font-size:.93rem;line-height:1.75}
+    .step-line{position:absolute;left:30px;right:30px;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue-bright),transparent);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+    .step-card:hover .step-line{transform:scaleX(1)}
+
+    /* audience */
+    .audience{background:linear-gradient(180deg,#10151c 0%, var(--ink) 100%)}
+    .audience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+    .aud-card{background:rgba(21,26,33,.75);border:1px solid var(--line);border-radius:20px;padding:28px 24px;transition:all var(--t);min-height:100%}
+    .aud-card:hover{transform:translateY(-6px);border-color:rgba(13,83,188,.32);background:rgba(28,35,45,.9)}
+    .aud-icon{width:50px;height:50px;border-radius:14px;background:rgba(13,83,188,.12);border:1px solid rgba(13,83,188,.24);display:grid;place-items:center;color:#7EB2FF;margin-bottom:18px}
+    .aud-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .aud-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+    .aud-card p{color:var(--muted);font-size:.88rem;line-height:1.72}
+
+    /* commitments */
+    .commitments{background:var(--ink)}
+    .commit-layout{display:grid;grid-template-columns:0.95fr 1.05fr;gap:48px;align-items:start}
+    .commit-panel{background:linear-gradient(180deg,rgba(28,35,45,.82),rgba(21,26,33,.94));border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .commit-panel::before{content:'';position:absolute;top:-100px;right:-80px;width:240px;height:240px;background:radial-gradient(circle,rgba(13,83,188,.32),transparent 68%);pointer-events:none}
+    .commit-list{list-style:none;display:flex;flex-direction:column;gap:0}
+    .commit-item{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+    .commit-item:last-child{border-bottom:none;padding-bottom:0}
+    .commit-item:first-of-type{padding-top:0}
+    .commit-ico{width:44px;height:44px;min-width:44px;border-radius:12px;background:rgba(13,83,188,.14);border:1px solid rgba(13,83,188,.28);display:grid;place-items:center;color:#7EB2FF}
+    .commit-ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .commit-item h3{font-size:1rem;font-weight:700;margin-bottom:5px}
+    .commit-item p{color:var(--muted);font-size:.88rem;line-height:1.72}
+    .commit-note{margin-top:28px;padding:20px 22px;background:rgba(13,83,188,.08);border:1px solid rgba(13,83,188,.22);border-radius:16px;display:flex;gap:14px;align-items:flex-start}
+    .commit-note .n-ico{width:36px;height:36px;min-width:36px;border-radius:10px;background:rgba(13,83,188,.2);display:grid;place-items:center;color:#8CB8FF}
+    .commit-note p{color:#d5deea;font-size:.9rem;line-height:1.7}
+    .commit-note strong{color:#fff}
+
+    /* faq */
+    .faq{background:linear-gradient(180deg,#10151c 0%, var(--ink) 100%)}
+    .faq-layout{display:grid;grid-template-columns:0.9fr 1.1fr;gap:40px;align-items:start}
+    .faq-list{display:flex;flex-direction:column;gap:14px}
+    .faq-item{background:rgba(21,26,33,.78);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .25s ease, background .25s ease}
+    .faq-item:hover{border-color:rgba(13,83,188,.28)}
+    .faq-item.open{border-color:rgba(13,83,188,.4);background:rgba(28,35,45,.88)}
+    .faq-q{width:100%;text-align:left;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-weight:700;font-size:.98rem;line-height:1.5;color:var(--white);cursor:pointer}
+    .faq-q span{flex:1}
+    .faq-chev{width:34px;height:34px;min-width:34px;border-radius:10px;background:rgba(13,83,188,.12);border:1px solid rgba(13,83,188,.2);display:grid;place-items:center;color:#7EB2FF;transition:all .25s ease}
+    .faq-chev svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+    .faq-item.open .faq-chev{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .faq-item.open .faq-chev svg{transform:rotate(180deg)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+    .faq-a-inner{padding:0 24px 24px;color:var(--muted);font-size:.92rem;line-height:1.8;max-width:760px}
+    .faq-aside{padding:10px 0}
+    .faq-aside .section-head{margin-bottom:24px}
+    .faq-contact-card{margin-top:28px;padding:24px;background:rgba(13,83,188,.08);border:1px solid rgba(13,83,188,.22);border-radius:18px}
+    .faq-contact-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+    .faq-contact-card p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:16px}
+    .faq-contact-card a{color:#8CB8FF;font-weight:700}
+    .faq-contact-card a:hover{color:#fff}
+
+    /* responsive */
+    @media (max-width: 1120px){
+      .hero-grid,.services-layout,.why-layout,.commit-layout,.faq-layout{grid-template-columns:1fr}
+      .hero{min-height:auto;padding-top:132px}
+      .hero-panel{max-width:680px}
+      .portfolio-grid{grid-template-columns:1fr 1fr}
+      .audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width: 920px){
+      .problems-grid,.reviews,.process-grid{grid-template-columns:1fr 1fr}
+      .portfolio-grid{grid-template-columns:1fr}
+      .work-media{aspect-ratio:4/4.8}
+      .cta-box{flex-direction:column;align-items:flex-start;padding:44px 32px}
+      .cta-actions{min-width:0;width:100%}
+      .nav-links,.nav-cta{display:none}
+      .menu-toggle{display:inline-flex}
+      .nav.open .nav-links{
+        display:flex;flex-direction:column;align-items:flex-start;
+        position:absolute;top:calc(100% + 14px);left:24px;right:24px;
+        background:rgba(21,26,33,.96);backdrop-filter:blur(18px);
+        border:1px solid var(--line);border-radius:18px;padding:22px;gap:16px;
+        box-shadow:var(--shadow);
+      }
+      .nav.open .nav-cta{
+        display:inline-flex;position:absolute;
+        top:calc(100% + 14px + var(--menu-h, 220px) + 12px);left:24px;right:24px;justify-content:center;
+      }
+    }
+    @media (max-width: 680px){
+      .container{width:min(1200px,calc(100% - 40px))}
+      .hero h1{font-size:2.55rem}
+      .hero-lead{font-size:1rem}
+      .hero-actions{flex-direction:column;align-items:stretch}
+      .btn{justify-content:center}
+      .panel-stats{grid-template-columns:1fr;gap:10px}
+      .stat{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:16px 18px}
+      .stat-value{margin-bottom:0}
+      .problems-grid,.reviews,.why-badges,.process-grid,.audience-grid{grid-template-columns:1fr}
+      .work-media{aspect-ratio:4/4.6}
+      .work-top{top:14px;left:14px;right:14px}
+      .work-caption{padding:22px}
+      .commit-panel{padding:26px}
+      .alert-banner{padding:24px}
+      .alert-left{flex-direction:column;gap:12px}
+      .service-card{padding:22px;gap:16px;flex-wrap:wrap}
+      .service-arrow{display:none}
+      .why-panel{padding:28px}
+      .why-panel blockquote{font-size:1.2rem}
+      .footer-bottom{flex-direction:column;align-items:flex-start}
+      .btn-white{width:100%;justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-glow b" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav" id="nav">
+        <a class="brand" href="#inicio" aria-label="Eletrostocco início">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+          </span>
+          <span>ELETRO<em>STOCCO</em></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+        </ul>
+        <a class="nav-cta" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar Agora</a>
+      </nav>
+    </div>
+  </header>
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-orb one"></div>
+      <div class="hero-orb two"></div>
+    </div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="dot"></span>Atendimento 24h &bull; Passo Fundo e região</p>
+          <h1 class="reveal d1">
+            <span class="line">INSTALAÇÕES</span>
+            <span class="line accent">ELÉTRICAS</span>
+            <span class="line">COM GARANTIA.</span>
+          </h1>
+          <p class="hero-lead reveal d2">Resolvemos seu problema elétrico com <strong>segurança, rapidez e garantia</strong>. Atendimento imediato em residências e empresas. Sem enrolação.</p>
+          <div class="hero-actions reveal d3">
+            <a class="btn btn-primary" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Falar no WhatsApp Agora
+            </a>
+            <a class="btn btn-outline" href="tel:+5554991649229">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              (54) 99164-9229
+            </a>
+          </div>
+          <div class="hero-trust reveal d4">
+            <span><span class="check" aria-hidden="true">&#10003;</span>Orçamento gratuito</span>
+            <span><span class="check" aria-hidden="true">&#10003;</span>Residencial e industrial</span>
+            <span><span class="check" aria-hidden="true">&#10003;</span>Passo Fundo e região</span>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal d2">
+          <div class="panel-top">
+            <div>
+              <p class="panel-label">Atendimento profissional</p>
+              <h2 class="panel-title">Solução elétrica de verdade</h2>
+            </div>
+            <div class="status-pill"><span class="dot"></span>Disponível agora</div>
+          </div>
+          <div class="panel-stats">
+            <div class="stat">
+              <span class="stat-value">24h</span>
+              <span class="stat-label">Emergência</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Garantia</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">0%</span>
+              <span class="stat-label">Custo do orçamento</span>
+            </div>
+          </div>
+          <ul class="panel-list">
+            <li><span class="ico" aria-hidden="true">&#9889;</span><span>Diagnóstico claro e solução na raiz do problema.</span></li>
+            <li><span class="ico" aria-hidden="true">&#128737;</span><span>Segurança em primeiro lugar para sua família e seu patrimônio.</span></li>
+            <li><span class="ico" aria-hidden="true">&#128295;</span><span>Do reparo urgente ao projeto completo, com capricho.</span></li>
+          </ul>
+          <div class="panel-cta">
+            <div class="phone">
+              <small>Chame agora</small>
+              (54) 99164-9229
+            </div>
+            <a class="mini-btn" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp &rarr;</a>
+          </div>
+          <div class="bolt-decor" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="spark">&#9889;</span>Atendimento Rápido</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Orçamento Grátis</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Emergência 24h</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Instalação Residencial</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Instalação Industrial</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Projetos Elétricos</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Padrão de Entrada</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Atendimento Rápido</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Orçamento Grátis</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Emergência 24h</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Instalação Residencial</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Instalação Industrial</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Projetos Elétricos</span>
+      <span class="marquee-item"><span class="spark">&#9889;</span>Padrão de Entrada</span>
+    </div>
+  </div>
+  <!-- Problems -->
+  <section class="section-pad problems" id="problemas">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="tag">Problemas frequentes</p>
+        <h2 class="section-title">Está com algum <span class="accent">desses problemas?</span></h2>
+        <p class="section-lead">Sinais como esses indicam risco e pedem avaliação profissional. A Eletrostocco resolve com rapidez e segurança.</p>
+      </div>
+
+      <div class="problems-grid">
+        <article class="problem-card reveal d1">
+          <div class="p-icon">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+          </div>
+          <h3>Queda de energia constante</h3>
+          <p>Interrupções frequentes que atrapalham sua rotina e podem danificar equipamentos.</p>
+        </article>
+        <article class="problem-card reveal d2">
+          <div class="p-icon">
+            <svg viewBox="0 0 24 24"><path d="m13 2-2 6h7l-8 14 2-8H5z"/></svg>
+          </div>
+          <h3>Curto-circuito</h3>
+          <p>Situação de risco imediato que exige intervenção profissional urgente.</p>
+        </article>
+        <article class="problem-card reveal d3">
+          <div class="p-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h3>Disjuntores desarmando</h3>
+          <p>Sinal claro de sobrecarga ou falha na instalação que precisa de solução.</p>
+        </article>
+        <article class="problem-card reveal d1">
+          <div class="p-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+          </div>
+          <h3>Instalação antiga ou mal feita</h3>
+          <p>Risco oculto na sua casa ou empresa. Precisa ser avaliado com urgência.</p>
+        </article>
+        <article class="problem-card reveal d2">
+          <div class="p-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 1 1 4 0Z"/></svg>
+          </div>
+          <h3>Tomadas ou fios esquentando</h3>
+          <p>Sinal de perigo real de incêndio. Não ignore esse alerta.</p>
+        </article>
+        <article class="problem-card reveal d3">
+          <div class="p-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="m6.3 6.3 2.8 2.8"/><path d="M2 12h4"/><path d="m6.3 17.7 2.8-2.8"/><path d="M12 22v-4"/><path d="m17.7 17.7-2.8-2.8"/><path d="M22 12h-4"/><path d="m17.7 6.3-2.8 2.8"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3>Padrão de entrada / rede nova</h3>
+          <p>Mudança, reforma ou obra? Faça certo desde o início com quem entende.</p>
+        </article>
+      </div>
+
+      <div class="alert-banner reveal">
+        <div class="alert-left">
+          <div class="alert-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </div>
+          <div>
+            <h3>Não resolver pode causar:</h3>
+            <ul class="alert-items">
+              <li>Risco de incêndio</li>
+              <li>Queima de equipamentos</li>
+              <li>Perda de energia e prejuízo</li>
+              <li>Perigo para sua família</li>
+            </ul>
+          </div>
+        </div>
+        <a class="btn-alert" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20estou%20com%20um%20problema%20el%C3%A9trico%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener">Resolver agora &rarr;</a>
+      </div>
+    </div>
+  </section>
+  <!-- Services -->
+  <section class="section-pad services" id="servicos">
+    <div class="container">
+      <div class="services-layout">
+        <div class="services-intro reveal">
+          <div class="section-head">
+            <p class="tag">O que fazemos</p>
+            <h2 class="section-title">Serviços elétricos <span class="accent">profissionais.</span></h2>
+            <p class="section-lead">Da emergência ao projeto completo, executamos com padrão técnico, organização e respeito ao seu espaço.</p>
+          </div>
+          <ul class="services-points">
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Atendimento para residências e empresas.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Diagnóstico honesto, sem gambiarra.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Orçamento gratuito e sem compromisso.</span></li>
+          </ul>
+          <div style="margin-top:32px;">
+            <a class="btn btn-primary" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20para%20servi%C3%A7o%20el%C3%A9trico." target="_blank" rel="noopener">Solicitar orçamento</a>
+          </div>
+        </div>
+
+        <div class="service-cards">
+          <article class="service-card reveal d1">
+            <span class="service-num">01</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+            </div>
+            <div>
+              <h3>Instalação elétrica residencial</h3>
+              <p>Segurança e conforto para sua casa, do ponto de luz ao quadro completo.</p>
+            </div>
+            <span class="service-arrow" aria-hidden="true">&rarr;</span>
+          </article>
+
+          <article class="service-card reveal d2">
+            <span class="service-num">02</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V8.5L12 4l7 4.5V20"/><path d="M9 20v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg>
+            </div>
+            <div>
+              <h3>Instalação elétrica industrial</h3>
+              <p>Estrutura robusta para operações que não podem parar.</p>
+            </div>
+            <span class="service-arrow" aria-hidden="true">&rarr;</span>
+          </article>
+
+          <article class="service-card reveal d3">
+            <span class="service-num">03</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div>
+              <h3>Manutenção elétrica geral</h3>
+              <p>Correção de falhas, troca de componentes e prevenção de riscos.</p>
+            </div>
+            <span class="service-arrow" aria-hidden="true">&rarr;</span>
+          </article>
+
+          <article class="service-card reveal d1">
+            <span class="service-num">04</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V4h9l5 5v11"/><path d="M14 4v5h5"/><path d="M9 13h2"/><path d="M9 17h6"/></svg>
+            </div>
+            <div>
+              <h3>Projetos elétricos</h3>
+              <p>Planejamento técnico para obras novas, reformas e ampliações.</p>
+            </div>
+            <span class="service-arrow" aria-hidden="true">&rarr;</span>
+          </article>
+
+          <article class="service-card reveal d2">
+            <span class="service-num">05</span>
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+            </div>
+            <div>
+              <h3>Padrão de entrada / ligação nova</h3>
+              <p>Instalação e regularização com segurança e conformidade.</p>
+            </div>
+            <span class="service-arrow" aria-hidden="true">&rarr;</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Portfolio -->
+  <section class="section-pad portfolio" id="projetos">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="tag">Portfólio</p>
+        <h2 class="section-title">Projetos <span class="accent">realizados.</span></h2>
+        <p class="section-lead">Trabalho real, executado com capricho e padrão técnico. Veja um pouco da Eletrostocco em campo.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <article class="work-card reveal d1">
+          <div class="work-media">
+            <img src="foto.jpeg" alt="Projeto elétrico realizado pela Eletrostocco em Passo Fundo" loading="lazy">
+            <div class="work-overlay"></div>
+            <div class="work-top">
+              <div class="work-badge"><span class="dot"></span>Trabalho real</div>
+              <div class="work-type">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4" fill="#0a0f16"/></svg>
+                Foto
+              </div>
+            </div>
+            <button class="media-open" type="button" data-lightbox="image" data-src="foto.jpeg" data-caption="Quadro elétrico — instalação realizada em Passo Fundo, RS" aria-label="Ampliar foto">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+            </button>
+          </div>
+          <div class="work-caption">
+            <p class="meta">Instalação</p>
+            <h3>Quadro Elétrico</h3>
+            <p>Execução com organização, segurança e acabamento profissional em Passo Fundo, RS.</p>
+            <span class="work-note">Clique na foto para visualizar em tamanho real.</span>
+          </div>
+        </article>
+
+        <article class="work-card reveal d2">
+          <div class="work-media">
+            <video src="video.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo de serviço elétrico realizado pela Eletrostocco"></video>
+            <div class="work-overlay"></div>
+            <div class="work-top">
+              <div class="work-badge"><span class="dot"></span>Em campo</div>
+              <div class="work-type">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m23 7-7 5 7 5V7Z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                Vídeo
+              </div>
+            </div>
+            <button class="media-open play" type="button" data-lightbox="video" data-src="video.mp4" data-caption="Serviço em campo — execução profissional Eletrostocco" aria-label="Assistir vídeo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
+          </div>
+          <div class="work-caption">
+            <p class="meta">Serviço em campo</p>
+            <h3>Execução profissional</h3>
+            <p>Atendimento ágil e solução feita do jeito certo, do início ao fim.</p>
+            <span class="work-note">Clique para assistir o vídeo com controles.</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="portfolio-cta reveal">
+        <div>
+          <h3>Quer ver seu projeto aqui?</h3>
+          <p>Solicite um orçamento gratuito e sem compromisso.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20gratuito." target="_blank" rel="noopener">Solicitar orçamento grátis</a>
+      </div>
+    </div>
+  </section>
+  <!-- Why -->
+  <section class="section-pad why" id="diferenciais">
+    <div class="container">
+      <div class="why-layout">
+        <div class="why-copy reveal">
+          <div class="section-head">
+            <p class="tag">Diferenciais</p>
+            <h2 class="section-title">Por que <span class="accent">Eletrostocco?</span></h2>
+            <p class="section-lead">Quando o assunto é elétrica, não dá para contar com improviso. Aqui você tem atendimento sério, rápido e com garantia.</p>
+          </div>
+
+          <div class="why-cards">
+            <div class="why-card">
+              <span class="why-num">01</span>
+              <div>
+                <h3>Atendimento rápido e 24h</h3>
+                <p>Emergência elétrica não espera horário comercial. Estamos disponíveis quando você precisar.</p>
+              </div>
+            </div>
+            <div class="why-card">
+              <span class="why-num">02</span>
+              <div>
+                <h3>Serviço com garantia</h3>
+                <p>Todo serviço executado tem garantia. Você não fica na mão depois que a gente sai.</p>
+              </div>
+            </div>
+            <div class="why-card">
+              <span class="why-num">03</span>
+              <div>
+                <h3>Orçamento gratuito</h3>
+                <p>Avaliamos o problema sem custo. Você decide com clareza e sem surpresas.</p>
+              </div>
+            </div>
+            <div class="why-card">
+              <span class="why-num">04</span>
+              <div>
+                <h3>Residências e empresas</h3>
+                <p>Atendemos qualquer tamanho: da casa ao galpão industrial, com o mesmo profissionalismo.</p>
+              </div>
+            </div>
+            <div class="why-card">
+              <span class="why-num">05</span>
+              <div>
+                <h3>Foco em resolver de verdade</h3>
+                <p>Sem enrolação, sem gambiarra. O problema é resolvido na raiz, com segurança total.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-visual reveal d2">
+          <div class="why-panel">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote>Aqui você não fica esperando nem corre risco. <em>O problema é resolvido.</em></blockquote>
+            <div class="why-profile">
+              <div class="avatar">ES</div>
+              <div>
+                <div class="name">Eletrostocco</div>
+                <div class="loc">Passo Fundo e Região &bull; 24h</div>
+              </div>
+            </div>
+            <div class="why-badges">
+              <div class="why-badge">
+                <span class="val">24h</span>
+                <span class="lab">Disponibilidade</span>
+              </div>
+              <div class="why-badge">
+                <span class="val">0%</span>
+                <span class="lab">Custo do orçamento</span>
+              </div>
+              <div class="why-badge">
+                <span class="val">100%</span>
+                <span class="lab">Com garantia</span>
+              </div>
+              <div class="why-badge">
+                <span class="val">RS</span>
+                <span class="lab">Passo Fundo e região</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section-pad testimonials" id="avaliacoes">
+    <div class="container">
+      <div class="section-head center reveal">
+        <p class="tag">Depoimentos</p>
+        <h2 class="section-title">Clientes que <span class="accent">confiam.</span></h2>
+        <p class="section-lead">Quem chama a Eletrostocco sabe: o serviço é feito com rapidez, respeito e segurança.</p>
+      </div>
+
+      <div class="reviews">
+        <article class="review reveal d1">
+          <div class="stars" aria-label="5 de 5 estrelas">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p>"Chamei à noite com problema no disjuntor e em menos de uma hora o técnico estava aqui. Resolveu tudo rapidinho e ainda explicou o que tinha acontecido."</p>
+          <div class="reviewer">
+            <div class="av">MO</div>
+            <div>
+              <div class="nm">M. Oliveira</div>
+              <div class="pl">Passo Fundo, RS</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="review reveal d2">
+          <div class="stars" aria-label="5 de 5 estrelas">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p>"Fiz a instalação elétrica completa da minha loja. Serviço limpo, rápido e dentro do prazo. Orçamento honesto, sem surpresas. Recomendo muito!"</p>
+          <div class="reviewer">
+            <div class="av">RS</div>
+            <div>
+              <div class="nm">R. Santos</div>
+              <div class="pl">Passo Fundo, RS</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="review reveal d3">
+          <div class="stars" aria-label="5 de 5 estrelas">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p>"Instalação do padrão de entrada feita com perfeição. Profissional pontual, seguro e caprichoso. Já indiquei para vários amigos e todos ficaram satisfeitos."</p>
+          <div class="reviewer">
+            <div class="av">CF</div>
+            <div>
+              <div class="nm">C. Ferreira</div>
+              <div class="pl">Passo Fundo, RS</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- CTA Final -->
+  <section class="cta-section" id="contato">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-copy">
+          <p class="tag">Atendimento imediato</p>
+          <h2>Precisa de eletricista agora?</h2>
+          <p>Não espere o problema piorar. Atendimento no mesmo dia para emergências em Passo Fundo e região.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn-white" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20agora." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Chamar no WhatsApp Agora
+          </a>
+          <a class="cta-phone" href="tel:+5554991649229">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (54) 99164-9229
+          </a>
+          <p class="cta-note">Passo Fundo e Região &bull; Residências e Empresas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="Eletrostocco início">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+            </span>
+            <span>ELETRO<em>STOCCO</em></span>
+          </a>
+          <p>Instalações elétricas com segurança, rapidez e garantia. Confiança para sua casa e sua empresa.</p>
+        </div>
+        <div class="footer-contact">
+          <span class="label">Contato</span>
+          <a href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp: (54) 99164-9229</a>
+          <a href="tel:+5554991649229">Telefone: (54) 99164-9229</a>
+          <span>Passo Fundo, RS &mdash; Atendimento 24h</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Eletrostocco. Todos os direitos reservados.</span>
+        <span>Desenvolvido por <a class="vynox" href="https://vynox.net.br" target="_blank" rel="noopener">Vynox</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+    <span class="wa-ping" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <script>
+    // Header scroll
+    const header = document.getElementById('header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    const nav = document.getElementById('nav');
+    const toggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const setMenuHeight = () => nav.style.setProperty('--menu-h', navLinks.offsetHeight + 'px');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) setMenuHeight();
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    window.addEventListener('resize', () => { if (nav.classList.contains('open')) setMenuHeight(); });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Ensure video plays (mobile/autoplay policies)
+    const v = document.querySelector('.work-media video');
+    if (v) {
+      const tryPlay = () => v.play().catch(() => {});
+      document.addEventListener('touchstart', tryPlay, { once: true });
+      document.addEventListener('click', tryPlay, { once: true });
+    }
+  </script>
+</body>
+</html>
