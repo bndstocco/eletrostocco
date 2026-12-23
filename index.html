@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Eletrostocco - Instalações elétricas com garantia em Passo Fundo e região. Atendimento 24h para residências e empresas. Orçamento gratuito.">
   <title>Eletrostocco | Instalações Elétricas com Garantia</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%230D53BC'/%3E%3Cpath d='M36 10 16 36h14l-4 18 22-26H34z' fill='%23F5F7FA'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -143,10 +144,9 @@
 
     /* marquee */
     .marquee{position:relative;z-index:2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(21,26,33,.7);padding:18px 0;overflow:hidden}
-    .marquee-track{display:flex;align-items:center;gap:28px;width:max-content;animation:marquee 32s linear infinite}
+    .marquee-track{display:flex;align-items:center;gap:34px;width:max-content;animation:marquee 32s linear infinite}
     .marquee:hover .marquee-track{animation-play-state:paused}
     .marquee-item{display:inline-flex;align-items:center;gap:14px;font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b9c7d9;white-space:nowrap}
-    .marquee-item .spark{color:var(--blue-bright);font-size:1rem;line-height:1}
     @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
     /* sections */
@@ -491,9 +491,9 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               Falar no WhatsApp Agora
             </a>
-            <a class="btn btn-outline" href="tel:+5554991649229">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              (54) 99164-9229
+            <a class="btn btn-outline" href="#projetos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              Ver projetos
             </a>
           </div>
           <div class="hero-trust reveal d4">
@@ -548,20 +548,20 @@
   <!-- Marquee -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span class="marquee-item"><span class="spark">&#9889;</span>Atendimento Rápido</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Orçamento Grátis</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Emergência 24h</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Instalação Residencial</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Instalação Industrial</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Projetos Elétricos</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Padrão de Entrada</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Atendimento Rápido</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Orçamento Grátis</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Emergência 24h</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Instalação Residencial</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Instalação Industrial</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Projetos Elétricos</span>
-      <span class="marquee-item"><span class="spark">&#9889;</span>Padrão de Entrada</span>
+      <span class="marquee-item">Atendimento Rápido</span>
+      <span class="marquee-item">Orçamento Grátis</span>
+      <span class="marquee-item">Emergência 24h</span>
+      <span class="marquee-item">Instalação Residencial</span>
+      <span class="marquee-item">Instalação Industrial</span>
+      <span class="marquee-item">Projetos Elétricos</span>
+      <span class="marquee-item">Padrão de Entrada</span>
+      <span class="marquee-item">Atendimento Rápido</span>
+      <span class="marquee-item">Orçamento Grátis</span>
+      <span class="marquee-item">Emergência 24h</span>
+      <span class="marquee-item">Instalação Residencial</span>
+      <span class="marquee-item">Instalação Industrial</span>
+      <span class="marquee-item">Projetos Elétricos</span>
+      <span class="marquee-item">Padrão de Entrada</span>
     </div>
   </div>
   <!-- Problems -->
@@ -787,6 +787,50 @@
       </div>
     </div>
   </section>
+  <!-- Safety -->
+  <section class="section-pad safety" id="seguranca">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="tag">Segurança em primeiro lugar</p>
+        <h2 class="section-title">Energia boa é energia <span class="accent">segura.</span></h2>
+        <p class="section-lead">Uma instalação bem feita evita riscos, reduz prejuízos e traz tranquilidade para o dia a dia.</p>
+      </div>
+      <div class="safety-layout">
+        <figure class="safety-photo reveal d1">
+          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80" alt="Eletricista trabalhando com segurança em quadro elétrico" loading="lazy">
+          <figcaption class="safety-photo-content">
+            <span class="kicker">Cuidado técnico</span>
+            <h3>Serviço elétrico não é lugar para improviso.</h3>
+            <p>A Eletrostocco trabalha com atenção aos detalhes para entregar uma solução segura, limpa e confiável.</p>
+          </figcaption>
+        </figure>
+        <div class="safety-cards reveal d2">
+          <article class="safety-card">
+            <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <div>
+              <h3>Proteção para pessoas e patrimônio</h3>
+              <p>Reduza riscos de choque, curto-circuito e incêndio com uma instalação correta.</p>
+            </div>
+          </article>
+          <article class="safety-card">
+            <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></div>
+            <div>
+              <h3>Mais estabilidade no dia a dia</h3>
+              <p>Equipamentos funcionando melhor, sem quedas e desarmes constantes.</p>
+            </div>
+          </article>
+          <article class="safety-card">
+            <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div>
+              <h3>Tranquilidade depois do serviço</h3>
+              <p>Atendimento claro, execução responsável e garantia no que foi feito.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Why -->
   <section class="section-pad why" id="diferenciais">
     <div class="container">
@@ -872,7 +916,34 @@
     </div>
   </section>
 
-  <!-- Testimonials -->
+  <!-- Coverage -->
+  <section class="section-pad coverage" id="atendimento-regiao">
+    <div class="container">
+      <div class="coverage-box reveal">
+        <div>
+          <p class="tag">Atendimento local</p>
+          <h2 class="section-title">Passo Fundo e <span class="accent">região.</span></h2>
+          <p class="section-lead">Atendimento ágil para quem precisa de eletricista de confiança, com suporte para residências, comércios e empresas.</p>
+          <div class="coverage-points">
+            <div class="coverage-point"><span class="cp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></span><span>Emergências elétricas 24 horas</span></div>
+            <div class="coverage-point"><span class="cp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Presença local em Passo Fundo</span></div>
+            <div class="coverage-point"><span class="cp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span>Reparo, instalação e manutenção</span></div>
+            <div class="coverage-point"><span class="cp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Orçamento fácil pelo WhatsApp</span></div>
+          </div>
+        </div>
+        <div class="coverage-map">
+          <div class="map-badge"><span class="dot"></span>Pronto para atender</div>
+          <h3>Atendimento onde você precisa.</h3>
+          <p>Chame a Eletrostocco e receba orientação rápida para resolver seu problema elétrico com segurança.</p>
+          <div class="map-pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commitments -->
   <section class="section-pad testimonials" id="avaliacoes">
     <div class="container">
       <div class="section-head center reveal">
@@ -938,7 +1009,39 @@
       </div>
     </div>
   </section>
-  <!-- CTA Final -->
+  <!-- Tips -->
+  <section class="section-pad tips" id="dicas">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="tag">Dicas importantes</p>
+        <h2 class="section-title">Quando chamar um <span class="accent">eletricista?</span></h2>
+        <p class="section-lead">Alguns sinais não devem ser ignorados. Agir rápido evita prejuízo e aumenta a segurança.</p>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-card reveal d1">
+          <div class="tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+          <h3>Cheiro de queimado ou faísca</h3>
+          <p>Desligue o disjuntor se for seguro e chame atendimento imediato. Esse sinal pode indicar risco de incêndio.</p>
+        </article>
+        <article class="tip-card reveal d2">
+          <div class="tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><path d="M12 2v10"/></svg></div>
+          <h3>Quedas e desarmes frequentes</h3>
+          <p>Disjuntor desarmando ou quedas repetidas indicam sobrecarga, curto ou falha na instalação.</p>
+        </article>
+        <article class="tip-card reveal d3">
+          <div class="tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18"/><path d="M9 21V9"/><path d="m5 9 1.5-5h11L19 9"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/></svg></div>
+          <h3>Reforma ou equipamento novo</h3>
+          <p>Antes de instalar chuveiro, ar-condicionado ou ampliar a rede, vale revisar a capacidade elétrica.</p>
+        </article>
+      </div>
+      <div class="tips-note reveal">
+        <p><strong>Na dúvida, não arrisque.</strong> Um diagnóstico rápido pode evitar um problema maior.</p>
+        <a class="mini-btn" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20problema%20el%C3%A9trico." target="_blank" rel="noopener">Pedir orientação</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
   <section class="cta-section" id="contato">
     <div class="container">
       <div class="cta-box reveal">
@@ -995,6 +1098,15 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Visualizador de mídia">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar">&times;</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
   <script>
     // Header scroll
     const header = document.getElementById('header');
@@ -1032,13 +1144,90 @@
     // Footer year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Ensure video plays (mobile/autoplay policies)
-    const v = document.querySelector('.work-media video');
-    if (v) {
+    // Ensure videos play (mobile/autoplay policies)
+    document.querySelectorAll('.work-media video').forEach(v => {
       const tryPlay = () => v.play().catch(() => {});
       document.addEventListener('touchstart', tryPlay, { once: true });
       document.addEventListener('click', tryPlay, { once: true });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbMedia = document.getElementById('lightboxMedia');
+    const lbCaption = document.getElementById('lightboxCaption');
+    const lbClose = document.getElementById('lightboxClose');
+
+    function openLightbox(type, src, caption) {
+      lbMedia.innerHTML = '';
+      if (type === 'video') {
+        const video = document.createElement('video');
+        video.src = src;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        lbMedia.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = caption || 'Imagem do projeto';
+        lbMedia.appendChild(img);
+      }
+      lbCaption.textContent = caption || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
     }
+
+    function closeLightbox() {
+      const vid = lbMedia.querySelector('video');
+      if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+      lbMedia.innerHTML = '';
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) closeLightbox(); });
+
+    document.querySelectorAll('.work-media[data-lightbox]').forEach(media => {
+      media.addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-media]')) return;
+        e.preventDefault();
+        openLightbox(media.getAttribute('data-lightbox'), media.getAttribute('data-src'), media.getAttribute('data-caption'));
+      });
+    });
+    document.querySelectorAll('[data-open-media]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(btn.getAttribute('data-open-media'), btn.getAttribute('data-src'), btn.getAttribute('data-caption'));
+      });
+    });
+
+    // FAQ
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      const answer = item.querySelector('.faq-a');
+      if (!btn || !answer) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(other => {
+          if (other !== item) {
+            other.classList.remove('open');
+            const b = other.querySelector('.faq-q');
+            const a = other.querySelector('.faq-a');
+            if (b) b.setAttribute('aria-expanded', 'false');
+            if (a) a.style.maxHeight = '0px';
+          }
+        });
+        item.classList.toggle('open', !isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        answer.style.maxHeight = !isOpen ? (answer.scrollHeight + 'px') : '0px';
+      });
+    });
   </script>
 </body>
 </html>
