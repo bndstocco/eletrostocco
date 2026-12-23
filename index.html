@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Eletrostocco - Instalações elétricas com garantia em Passo Fundo e região. Atendimento 24h para residências e empresas. Orçamento gratuito.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0D53BC">
   <title>Eletrostocco | Instalações Elétricas com Garantia</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%230D53BC'/%3E%3Cpath d='M36 10 16 36h14l-4 18 22-26H34z' fill='%23F5F7FA'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,6 +151,7 @@
     .marquee-track{display:flex;align-items:center;gap:34px;width:max-content;animation:marquee 32s linear infinite}
     .marquee:hover .marquee-track{animation-play-state:paused}
     .marquee-item{display:inline-flex;align-items:center;gap:14px;font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b9c7d9;white-space:nowrap}
+
     @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
     /* sections */
@@ -389,18 +394,70 @@
     .faq-contact-card a{color:#8CB8FF;font-weight:700}
     .faq-contact-card a:hover{color:#fff}
 
+    /* safety */
+    .safety{background:var(--ink)}
+    .safety-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
+    .safety-photo{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:#0a0f16}
+    .safety-photo img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.7) brightness(.62);display:block}
+    .safety-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,22,.15) 0%,rgba(14,17,22,.45) 45%,rgba(14,17,22,.88) 100%)}
+    .safety-photo-content{position:absolute;left:28px;right:28px;bottom:28px;z-index:2;max-width:520px}
+    .safety-photo-content .kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(13,83,188,.2);border:1px solid rgba(13,83,188,.35);border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A9CCFF;margin-bottom:16px}
+    .safety-photo-content h3{font-family:'Sora',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin-bottom:10px}
+    .safety-photo-content p{color:#d3dceb;line-height:1.75;font-size:.96rem}
+    .safety-cards{display:grid;grid-template-columns:1fr;gap:16px}
+    .safety-card{background:linear-gradient(180deg,rgba(28,35,45,.78),rgba(21,26,33,.9));border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;gap:18px;align-items:flex-start}
+    .safety-card .s-ico{width:46px;height:46px;min-width:46px;border-radius:14px;background:rgba(13,83,188,.14);border:1px solid rgba(13,83,188,.28);display:grid;place-items:center;color:#7EB2FF}
+    .safety-card .s-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .safety-card h3{font-size:1.02rem;font-weight:700;margin-bottom:6px}
+    .safety-card p{color:var(--muted);font-size:.9rem;line-height:1.72}
+
+    /* coverage */
+    .coverage{background:linear-gradient(180deg,#10151c 0%, var(--ink) 100%)}
+    .coverage-box{background:linear-gradient(135deg,rgba(13,83,188,.16),rgba(13,83,188,.04));border:1px solid rgba(13,83,188,.28);border-radius:28px;padding:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+    .coverage-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+    .coverage-point{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:rgba(14,17,22,.35);border:1px solid rgba(255,255,255,.06);border-radius:14px}
+    .coverage-point .cp-ico{width:28px;height:28px;min-width:28px;border-radius:8px;background:rgba(13,83,188,.2);display:grid;place-items:center;color:#8CB8FF}
+    .coverage-point .cp-ico svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .coverage-point span{font-size:.9rem;color:#dbe5f2;line-height:1.6}
+    .coverage-map{background:linear-gradient(180deg,rgba(21,26,33,.9),rgba(14,17,22,.95));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:28px;position:relative;overflow:hidden;min-height:280px}
+    .coverage-map::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(124,178,255,.18) 1px, transparent 1px);background-size:22px 22px;opacity:.45}
+    .coverage-map .map-badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(13,83,188,.18);border:1px solid rgba(13,83,188,.35);border-radius:999px;color:#A9CCFF;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;position:relative}
+    .coverage-map .map-badge .dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 5px rgba(74,222,128,.12)}
+    .coverage-map h3{font-family:'Sora',sans-serif;font-size:1.8rem;line-height:1.15;margin:20px 0 10px;position:relative}
+    .coverage-map p{color:var(--muted);font-size:.94rem;line-height:1.75;max-width:320px;position:relative}
+    .map-pin{position:absolute;right:28px;bottom:28px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 50% 50%, rgba(46,123,255,.35), rgba(46,123,255,.05) 60%, transparent 72%);display:grid;place-items:center}
+    .map-pin::before,.map-pin::after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(90,160,255,.35)}
+    .map-pin::before{inset:18px}
+    .map-pin::after{inset:36px}
+    .map-pin svg{width:34px;height:34px;fill:#5AA0FF;filter:drop-shadow(0 8px 18px rgba(13,83,188,.55));position:relative;z-index:1}
+
+    /* tips */
+    .tips{background:var(--ink)}
+    .tips-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .tip-card{background:linear-gradient(180deg,rgba(28,35,45,.78),rgba(21,26,33,.9));border:1px solid var(--line);border-radius:20px;padding:28px;transition:all var(--t)}
+    .tip-card:hover{transform:translateY(-5px);border-color:rgba(13,83,188,.32)}
+    .tip-icon{width:48px;height:48px;border-radius:14px;background:rgba(13,83,188,.14);border:1px solid rgba(13,83,188,.26);display:grid;place-items:center;color:#7EB2FF;margin-bottom:18px}
+    .tip-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .tip-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px;line-height:1.35}
+    .tip-card p{color:var(--muted);font-size:.9rem;line-height:1.75}
+    .tips-note{margin-top:28px;padding:20px 24px;background:rgba(13,83,188,.08);border:1px solid rgba(13,83,188,.22);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .tips-note p{color:#d7e2ef;font-size:.93rem}
+    .tips-note strong{color:#fff}
+
     /* responsive */
     @media (max-width: 1120px){
-      .hero-grid,.services-layout,.why-layout,.commit-layout,.faq-layout{grid-template-columns:1fr}
-      .hero{min-height:auto;padding-top:132px}
+      .hero-grid,.services-layout,.why-layout,.commit-layout,.faq-layout,.safety-layout,.coverage-box{grid-template-columns:1fr}
+      .hero{min-height:auto;padding-top:132px;padding-bottom:52px}
       .hero-panel{max-width:680px}
       .portfolio-grid{grid-template-columns:1fr 1fr}
       .audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     @media (max-width: 920px){
-      .problems-grid,.reviews,.process-grid{grid-template-columns:1fr 1fr}
+      .problems-grid,.reviews,.process-grid,.tips-grid{grid-template-columns:1fr 1fr}
       .portfolio-grid{grid-template-columns:1fr}
-      .work-media{aspect-ratio:4/4.8}
+      .work-media{aspect-ratio:16/10}
+      .safety-photo{min-height:340px}
+      .coverage-box{grid-template-columns:1fr}
       .cta-box{flex-direction:column;align-items:flex-start;padding:44px 32px}
       .cta-actions{min-width:0;width:100%}
       .nav-links,.nav-cta{display:none}
@@ -419,6 +476,9 @@
     }
     @media (max-width: 680px){
       .container{width:min(1200px,calc(100% - 40px))}
+      .section-pad{padding:64px 0}
+      .section-head{margin-bottom:32px}
+      .hero{padding:122px 0 44px;min-height:auto}
       .hero h1{font-size:2.55rem}
       .hero-lead{font-size:1rem}
       .hero-actions{flex-direction:column;align-items:stretch}
@@ -439,6 +499,8 @@
       .why-panel blockquote{font-size:1.2rem}
       .footer-bottom{flex-direction:column;align-items:flex-start}
       .btn-white{width:100%;justify-content:center}
+      .cta-copy .tag{white-space:nowrap;font-size:.74rem}
+      .cta-box{padding:32px 24px}
     }
   </style>
 </head>
@@ -466,7 +528,7 @@
           <li><a href="#diferenciais">Diferenciais</a></li>
           <li><a href="#avaliacoes">Avaliações</a></li>
         </ul>
-        <a class="nav-cta" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar Agora</a>
+        <a class="nav-cta" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Falar Agora</a>
       </nav>
     </div>
   </header>
@@ -487,7 +549,7 @@
           </h1>
           <p class="hero-lead reveal d2">Resolvemos seu problema elétrico com <strong>segurança, rapidez e garantia</strong>. Atendimento imediato em residências e empresas. Sem enrolação.</p>
           <div class="hero-actions reveal d3">
-            <a class="btn btn-primary" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+            <a class="btn btn-primary" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               Falar no WhatsApp Agora
             </a>
@@ -526,16 +588,31 @@
             </div>
           </div>
           <ul class="panel-list">
-            <li><span class="ico" aria-hidden="true">&#9889;</span><span>Diagnóstico claro e solução na raiz do problema.</span></li>
-            <li><span class="ico" aria-hidden="true">&#128737;</span><span>Segurança em primeiro lugar para sua família e seu patrimônio.</span></li>
-            <li><span class="ico" aria-hidden="true">&#128295;</span><span>Do reparo urgente ao projeto completo, com capricho.</span></li>
+            <li>
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </span>
+              <span>Diagnóstico claro e solução na raiz do problema.</span>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span>Segurança em primeiro lugar para sua família e seu patrimônio.</span>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <span>Do reparo urgente ao projeto completo, com capricho.</span>
+            </li>
           </ul>
           <div class="panel-cta">
             <div class="phone">
               <small>Chame agora</small>
               (54) 99164-9229
             </div>
-            <a class="mini-btn" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp &rarr;</a>
+            <a class="mini-btn" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">WhatsApp &rarr;</a>
           </div>
           <div class="bolt-decor" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
@@ -554,14 +631,12 @@
       <span class="marquee-item">Instalação Residencial</span>
       <span class="marquee-item">Instalação Industrial</span>
       <span class="marquee-item">Projetos Elétricos</span>
-      <span class="marquee-item">Padrão de Entrada</span>
       <span class="marquee-item">Atendimento Rápido</span>
       <span class="marquee-item">Orçamento Grátis</span>
       <span class="marquee-item">Emergência 24h</span>
       <span class="marquee-item">Instalação Residencial</span>
       <span class="marquee-item">Instalação Industrial</span>
       <span class="marquee-item">Projetos Elétricos</span>
-      <span class="marquee-item">Padrão de Entrada</span>
     </div>
   </div>
   <!-- Problems -->
@@ -576,14 +651,14 @@
       <div class="problems-grid">
         <article class="problem-card reveal d1">
           <div class="p-icon">
-            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><path d="M12 2v10"/></svg>
           </div>
           <h3>Queda de energia constante</h3>
           <p>Interrupções frequentes que atrapalham sua rotina e podem danificar equipamentos.</p>
         </article>
         <article class="problem-card reveal d2">
           <div class="p-icon">
-            <svg viewBox="0 0 24 24"><path d="m13 2-2 6h7l-8 14 2-8H5z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
           </div>
           <h3>Curto-circuito</h3>
           <p>Situação de risco imediato que exige intervenção profissional urgente.</p>
@@ -633,7 +708,7 @@
             </ul>
           </div>
         </div>
-        <a class="btn-alert" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20estou%20com%20um%20problema%20el%C3%A9trico%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener">Resolver agora &rarr;</a>
+        <a class="btn-alert" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20estou%20com%20um%20problema%20el%C3%A9trico%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener noreferrer">Resolver agora &rarr;</a>
       </div>
     </div>
   </section>
@@ -653,7 +728,7 @@
             <li><span class="tick" aria-hidden="true">&#10003;</span><span>Orçamento gratuito e sem compromisso.</span></li>
           </ul>
           <div style="margin-top:32px;">
-            <a class="btn btn-primary" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20para%20servi%C3%A7o%20el%C3%A9trico." target="_blank" rel="noopener">Solicitar orçamento</a>
+            <a class="btn btn-primary" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20para%20servi%C3%A7o%20el%C3%A9trico." target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
           </div>
         </div>
 
@@ -783,7 +858,7 @@
           <h3>Quer ver seu projeto aqui?</h3>
           <p>Solicite um orçamento gratuito e sem compromisso.</p>
         </div>
-        <a class="btn btn-primary" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20gratuito." target="_blank" rel="noopener">Solicitar orçamento grátis</a>
+        <a class="btn btn-primary" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20gratuito." target="_blank" rel="noopener noreferrer">Solicitar orçamento grátis</a>
       </div>
     </div>
   </section>
@@ -1036,7 +1111,7 @@
       </div>
       <div class="tips-note reveal">
         <p><strong>Na dúvida, não arrisque.</strong> Um diagnóstico rápido pode evitar um problema maior.</p>
-        <a class="mini-btn" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20problema%20el%C3%A9trico." target="_blank" rel="noopener">Pedir orientação</a>
+        <a class="mini-btn" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20problema%20el%C3%A9trico." target="_blank" rel="noopener noreferrer">Pedir orientação</a>
       </div>
     </div>
   </section>
@@ -1051,7 +1126,7 @@
           <p>Não espere o problema piorar. Atendimento no mesmo dia para emergências em Passo Fundo e região.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn-white" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20agora." target="_blank" rel="noopener">
+          <a class="btn-white" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20agora." target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             Chamar no WhatsApp Agora
           </a>
@@ -1080,20 +1155,20 @@
         </div>
         <div class="footer-contact">
           <span class="label">Contato</span>
-          <a href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp: (54) 99164-9229</a>
+          <a href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">WhatsApp: (54) 99164-9229</a>
           <a href="tel:+5554991649229">Telefone: (54) 99164-9229</a>
           <span>Passo Fundo, RS &mdash; Atendimento 24h</span>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="year"></span> Eletrostocco. Todos os direitos reservados.</span>
-        <span>Desenvolvido por <a class="vynox" href="https://vynox.net.br" target="_blank" rel="noopener">Vynox</a></span>
+        <span>Desenvolvido por <a class="vynox" href="https://vynox.net.br" target="_blank" rel="noopener noreferrer">Vynox</a></span>
       </div>
     </div>
   </footer>
 
   <!-- Floating WhatsApp -->
-  <a class="wa-float" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <a class="wa-float" href="https://wa.me/5554991649229?text=Ol%C3%A1%2C%20preciso%20de%20um%20eletricista%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp">
     <span class="wa-ping" aria-hidden="true"></span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
@@ -1192,18 +1267,11 @@
     if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) closeLightbox(); });
 
-    document.querySelectorAll('.work-media[data-lightbox]').forEach(media => {
-      media.addEventListener('click', (e) => {
-        if (e.target.closest('[data-open-media]')) return;
-        e.preventDefault();
-        openLightbox(media.getAttribute('data-lightbox'), media.getAttribute('data-src'), media.getAttribute('data-caption'));
-      });
-    });
-    document.querySelectorAll('[data-open-media]').forEach(btn => {
+    document.querySelectorAll('.media-open[data-lightbox]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        openLightbox(btn.getAttribute('data-open-media'), btn.getAttribute('data-src'), btn.getAttribute('data-caption'));
+        openLightbox(btn.getAttribute('data-lightbox'), btn.getAttribute('data-src'), btn.getAttribute('data-caption'));
       });
     });
 
